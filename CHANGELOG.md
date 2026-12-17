@@ -2,7 +2,7 @@
 
 ## 0.1.0-beta.1
 
-- Prepare the standalone read-only CLI for its first public beta.
+- Release the free, open-source standalone CLI for Debian and Ubuntu as a public beta.
 - Report native power inventory and assess the lowest workstation battery
   charge using separate configurable thresholds for external and battery power.
 - Recommend blocking pre-upgrade on power FAIL or UNKNOWN by default. Report a

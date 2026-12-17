@@ -1,5 +1,10 @@
 # Installation and use
 
+Beta.1 supports Debian and Ubuntu Linux with Python 3.11 or newer. Ubuntu
+26.04 LTS is the primary physically validated environment. Other Linux
+distributions are outside the supported scope. LWG runs locally as a
+standalone application without an account or subscription.
+
 1. Download the wheel, source distribution, `SHA256SUMS` and
    `build-provenance.json` from [GitHub Releases](https://github.com/malhovic/linux-workstation-guard-standalone/releases) into
    one directory. Run `sha256sum -c SHA256SUMS` there and check that all

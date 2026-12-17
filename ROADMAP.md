@@ -14,6 +14,6 @@
 - Broader distro, hardware and boot-layout coverage, including kernel changes,
   physical fallback and application-specific GPU workloads.
 
-Standalone remains free and works locally without enterprise infrastructure.
-Enterprise management is planned as separate commercial software and is outside
-this beta.
+LWG remains free, open source and standalone. It runs locally without an
+account or subscription. Beta.1 supports the Debian and Ubuntu distribution
+families. Ubuntu 26.04 LTS is the primary physically validated environment.

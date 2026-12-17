@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "linux-workstation-guard"
 version = "0.1.0b1"
-description = "Read-only Linux workstation validation framework (standalone advisory)"
+description = "Free, open-source workstation health and maintenance assessments for Debian and Ubuntu Linux"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []

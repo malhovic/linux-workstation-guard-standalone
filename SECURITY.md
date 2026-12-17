@@ -1,6 +1,6 @@
 # Security policy
 
-Beta.1 is a standalone unprivileged diagnostic release. Security reports should
+Beta.1 is an unprivileged diagnostic release for Debian and Ubuntu. Security reports should
 identify the affected version and provide a minimal reproduction, expected and
 observed behavior, and impact. Do not post vulnerability details in public issues.
 

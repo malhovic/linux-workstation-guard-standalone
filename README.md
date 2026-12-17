@@ -1,14 +1,12 @@
 # Linux Workstation Guard
 
-Linux Workstation Guard (LWG) is a standalone Linux CLI for reviewing workstation
-health around operator-controlled maintenance. Standalone is free forever and
-runs locally without an account, enterprise service, or commercial license.
-Enterprise management is separately planned. This beta contains the standalone
-advisory tool.
+Linux Workstation Guard (LWG) is a free, open-source workstation health and
+maintenance assessment tool for Debian and Ubuntu Linux. LWG is standalone
+and free forever. It runs locally without an account or subscription.
 
 ## Install and run
 
-Use Python 3.11 or newer on Linux. Download the wheel, source distribution,
+Use Python 3.11 or newer on Debian or Ubuntu. Download the wheel, source distribution,
 checksum manifest and build provenance from [GitHub Releases](https://github.com/malhovic/linux-workstation-guard-standalone/releases)
 into one directory. Verify the manifest before installing the wheel in a
 user-owned virtual environment. Run LWG as a normal user.
@@ -36,8 +34,12 @@ For artifact verification, configuration, and evidence handling, see the
 | Kernel and boot assessments | Conventional Ubuntu kernel packaging and supported static GRUB selections |
 | Graphics maintenance evidence | Visible Linux bindings, module and firmware observations, with limited Ubuntu NVIDIA version correlation |
 
-The initial integrated target is Ubuntu 26.04 LTS with systemd and conventional
-GRUB. Python 3.11–3.14 are the beta test matrix. Missing utilities, drivers,
+Debian and Ubuntu are the only supported distribution families for Beta.1.
+Ubuntu 26.04 LTS with systemd and conventional GRUB is the primary physically
+validated environment. That validation covers the tested configuration.
+Some discovery and assessment interfaces are distribution-independent. Other
+Linux distributions are outside Beta.1 support. Python 3.11–3.14 are the
+automated test matrix. Missing utilities, drivers,
 permissions, unsupported layouts, and restricted sysfs views can produce
 incomplete or `UNKNOWN` results. Bootability, hardware health, package transaction
 outcomes, power continuity and workload compatibility remain outside the evidence
