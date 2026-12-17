@@ -7,7 +7,8 @@ test -f /.dockerenv
 test "$(id -u)" -eq 0
 export DEBIAN_FRONTEND=noninteractive
 export LC_ALL=C.UTF-8
-package="/packages/linux-workstation-guard_0.1.0~beta1-1_all.deb"
+cd /packages
+package="./linux-workstation-guard_0.1.0.beta1-1_all.deb"
 name=linux-workstation-guard
 example="/usr/share/doc/$name/examples/lwg.example.toml"
 admin="/etc/$name/lwg.toml"

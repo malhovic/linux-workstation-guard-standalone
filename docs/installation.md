@@ -7,14 +7,14 @@ standalone application without an account or subscription.
 
 ## Native Debian package
 
-Download `linux-workstation-guard_0.1.0~beta1-1_all.deb`, the wheel and
+Download `linux-workstation-guard_0.1.0.beta1-1_all.deb`, the wheel and
 source distribution, `SHA256SUMS` and `build-provenance.json` from
 [GitHub Releases](https://github.com/malhovic/linux-workstation-guard-standalone/releases).
 Put all files listed in the checksum manifest in one directory and verify them.
 
 ```bash
 sha256sum -c SHA256SUMS
-sudo apt install ./linux-workstation-guard_0.1.0~beta1-1_all.deb
+sudo apt install ./linux-workstation-guard_0.1.0.beta1-1_all.deb
 lwg --version
 lwg discover
 lwg health
@@ -27,7 +27,7 @@ system package directory, and the example TOML at
 `/usr/share/doc/linux-workstation-guard/examples/lwg.example.toml`. Use
 `lwg --config PATH health` to apply a configuration explicitly. Package
 installation uses ordinary Debian Python maintenance helpers. It adds no
-APT hooks, services or reboot commands. Run assessments as a normal user.
+APT hooks, services or reboot commands. Run assessments as a normal user. The package version is `0.1.0~beta1-1`.
 
 APT can reinstall or upgrade the package from a local Debian package file.
 Use `sudo apt remove linux-workstation-guard` to uninstall it, or
@@ -76,12 +76,12 @@ default = "warn"
 Use the configuration with each assessment that needs it.
 
 ```bash
-.lwg-venv/bin/lwg --format json discover
-.lwg-venv/bin/lwg --config ./lwg.toml health
-.lwg-venv/bin/lwg --config ./lwg.toml pre-upgrade
-.lwg-venv/bin/lwg --format json --ignore-power-check pre-upgrade
-.lwg-venv/bin/lwg --config ./lwg.toml post-upgrade
-.lwg-venv/bin/lwg --config ./lwg.toml pre-reboot
+lwg --format json discover
+lwg --config ./lwg.toml health
+lwg --config ./lwg.toml pre-upgrade
+lwg --format json --ignore-power-check pre-upgrade
+lwg --config ./lwg.toml post-upgrade
+lwg --config ./lwg.toml pre-reboot
 ```
 
 Thresholds accept integers from 0 through 100. Power blocks by default on FAIL

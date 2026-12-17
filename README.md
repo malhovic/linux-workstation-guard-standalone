@@ -13,7 +13,7 @@ into one directory and verify their checksums before installing.
 
 ```bash
 sha256sum -c SHA256SUMS
-sudo apt install ./linux-workstation-guard_0.1.0~beta1-1_all.deb
+sudo apt install ./linux-workstation-guard_0.1.0.beta1-1_all.deb
 lwg --version
 lwg discover
 lwg health
@@ -82,7 +82,7 @@ comparison. Health, post-upgrade and pre-reboot reports collect power findings
 without power-related blocking.
 
 ```bash
-.lwg-venv/bin/lwg --format json --ignore-power-check pre-upgrade
+lwg --format json --ignore-power-check pre-upgrade
 ```
 
 The invocation reports the actual power status and whether the override
