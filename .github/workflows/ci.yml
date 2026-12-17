@@ -1,0 +1,26 @@
+name: Standalone validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  standalone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m unittest discover -s tests -v
+      - run: bash -n scripts/build-release.sh && bash -n tests/installed_smoke.sh
+      - name: Build wheel from source distribution and test installed wheel
+        run: |
+          export SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
+          bash scripts/build-release.sh python "$RUNNER_TEMP/lwg-dist"
+          bash tests/installed_smoke.sh python "$RUNNER_TEMP/lwg-dist/linux_workstation_guard-0.1.0b1-py3-none-any.whl"

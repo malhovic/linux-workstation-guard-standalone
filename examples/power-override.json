@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "stage": "pre-upgrade",
+  "blocking": false,
+  "administrative_overrides": {
+    "ignore_power_check": {"blocking_suppressed": true}
+  },
+  "evaluations": [
+    {
+      "mode": "enforce",
+      "decision": "allow",
+      "result": {
+        "check_id": "power.readiness",
+        "status": "FAIL"
+      }
+    }
+  ]
+}

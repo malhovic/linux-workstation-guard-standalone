@@ -1,0 +1,44 @@
+# Example only: no automatic installation or loading.
+schema_version = 1
+
+[general]
+# Profile labels are reserved; no profile-specific checks are activated yet.
+profile = "desktop"
+
+[runner]
+timeout_seconds = 5.0
+max_output_bytes = 262144
+
+[storage]
+# Integer percentages (0–100) for health and maintenance stages.
+# Zero disables the low-capacity warning for that resource.
+min_free_space_percent = 5
+min_free_inode_percent = 5
+
+[power]
+# Integer percentages (0–100) applied to each workstation battery.
+min_external_power_charge_percent = 20
+min_battery_power_charge_percent = 50
+
+[policy]
+default = "warn"
+
+[policy.checks]
+# For health, pre-upgrade, post-upgrade and pre-reboot:
+# "package.integrity" = "warn"
+# "storage.capacity" = "warn"
+# "services.failed" = "warn"
+# Power readiness defaults to enforce in pre-upgrade and is advisory in other
+# assessment stages. An explicit check policy takes precedence over defaults.
+# "power.readiness" = "enforce"
+# For graphics, pre-upgrade, post-upgrade and pre-reboot:
+# "graphics.kernel_modules" = "warn"
+# "graphics.firmware" = "off"
+# Maintenance graphics checks require a per-check override for enforce.
+# For pre-upgrade, post-upgrade and pre-reboot only:
+# "boot.bootloader_selection" = "warn"
+# "boot.fallback_menu_evidence" = "warn"
+# "boot.kernel_transition_readiness" = "warn"
+# These three advisory checks require their exact per-check override for enforce.
+# Future check IDs are illustrative; uncomment only after registration.
+# "security.secure_boot" = "warn"

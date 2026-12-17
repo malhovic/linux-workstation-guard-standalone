@@ -1,0 +1,17 @@
+Linux Workstation Guard Standalone
+
+Copyright (c) 2026 Terry Hashley
+
+The copyright attribution applies to Terry Hashley's original LWG material.
+Development used ChatGPT and Codex assistance. Third-party material retains its
+applicable terms. This notice makes no claim of exclusive rights in
+third-party or AI-generated material.
+
+Original Standalone source and associated project material in this
+distribution are provided under the Mozilla Public License, version 2.0.
+See LICENSE for the complete license. The notice in Exhibit A applies to
+covered source files and associated project material. SPDX identifiers in
+source files identify those license terms.
+
+See docs/third-party.md for external interfaces, build and CI tools, and
+the scope of the GRUB test fixture exclusion.

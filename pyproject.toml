@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linux-workstation-guard"
+version = "0.1.0b1"
+description = "Read-only Linux workstation validation framework (standalone advisory)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+license = "MPL-2.0"
+license-files = ["LICENSE", "NOTICE"]
+
+[project.scripts]
+lwg = "lwg.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

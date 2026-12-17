@@ -1,0 +1,6 @@
+include LICENSE NOTICE README.md CHANGELOG.md ROADMAP.md SECURITY.md CONTRIBUTING.md
+include requirements-build.txt
+include config/lwg.example.toml
+include docs/installation.md docs/release-notes-beta1.md docs/third-party.md
+include examples/power-override.json examples/discovery-power.json
+include scripts/build-release.sh tests/installed_smoke.sh

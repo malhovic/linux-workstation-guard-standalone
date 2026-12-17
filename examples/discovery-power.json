@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "discovery",
+  "inventory": {
+    "power": {
+      "supplies": [
+        {
+          "name": "example-adapter",
+          "kind": "Mains",
+          "scope": "System",
+          "present": null,
+          "capacity_percent": null,
+          "status": null,
+          "online": true
+        },
+        {
+          "name": "example-battery",
+          "kind": "Battery",
+          "scope": "System",
+          "present": true,
+          "capacity_percent": 64,
+          "status": "Charging",
+          "online": null
+        }
+      ],
+      "complete": true,
+      "battery_present": true,
+      "external_power": true
+    }
+  }
+}
