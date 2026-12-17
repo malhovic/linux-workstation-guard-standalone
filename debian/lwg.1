@@ -1,0 +1,57 @@
+.TH LWG 1 "December 2026" "LWG 0.1.0b1" "User Commands"
+.SH NAME
+lwg \- assess Linux workstation health and maintenance readiness
+.SH SYNOPSIS
+.B lwg
+.RI [ options ] " command " [ paths ]
+.SH DESCRIPTION
+Linux Workstation Guard is a free local advisory tool for Debian and Ubuntu.
+Run assessments as a normal user. The program issues recommendations for
+operator-controlled maintenance.
+.SH COMMANDS
+.TP
+.B discover
+Report visible system and power inventory.
+.TP
+.B health, graphics
+Assess current health or graphics evidence.
+.TP
+.B pre-upgrade, post-upgrade, pre-reboot
+Assess visible conditions at the selected maintenance stage.
+.TP
+.B transaction
+Simulate an APT upgrade using local indexes.
+.TP
+.B snapshot PATH
+Write a new maintenance evidence file.
+.TP
+.B compare BEFORE AFTER
+Compare two snapshots offline.
+.SH OPTIONS
+.TP
+.BI \-\-config " PATH"
+Explicitly load TOML configuration for supported assessments.
+.TP
+.BI \-\-format " text|json"
+Select the report format.
+.TP
+.B \-\-ignore\-power\-check
+For pre-upgrade, suppress the power blocking recommendation for this invocation.
+The observed status and other blocking recommendations remain in effect.
+.TP
+.BR \-q ", " \-\-quiet
+Suppress normal reports.
+.TP
+.BR \-v ", " \-\-verbose
+Include detailed text evidence.
+.SH EXIT STATUS
+0 indicates completion without a blocking recommendation.
+1 indicates a blocking recommendation.
+2 indicates invalid input.
+3 indicates an internal error or a privileged invocation.
+130 indicates interruption.
+.SH FILES
+.TP
+.I /usr/share/doc/linux-workstation-guard/examples/lwg.example.toml
+Optional example configuration. Supply a file explicitly with
+.BR \-\-config .

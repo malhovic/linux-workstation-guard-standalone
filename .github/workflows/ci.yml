@@ -24,3 +24,47 @@ jobs:
           export SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
           bash scripts/build-release.sh python "$RUNNER_TEMP/lwg-dist"
           bash tests/installed_smoke.sh python "$RUNNER_TEMP/lwg-dist/linux_workstation_guard-0.1.0b1-py3-none-any.whl"
+  debian-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Build, repeat and lint the Debian package
+        env:
+          DEBIAN_IMAGE: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+        run: |
+          mkdir -p "$RUNNER_TEMP/lwg-native/source" "$RUNNER_TEMP/lwg-native/output"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/lwg-native/source"
+          export SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
+          printf '%s\n' "$DEBIAN_IMAGE" > "$RUNNER_TEMP/lwg-native/output/builder-image.txt"
+          docker run --rm --platform linux/amd64 --env SOURCE_DATE_EPOCH \
+            -v "$RUNNER_TEMP/lwg-native/source:/source:ro" \
+            -v "$RUNNER_TEMP/lwg-native/output:/output" "$DEBIAN_IMAGE" \
+            bash /source/scripts/ci-debian-build.sh
+      - name: Validate APT lifecycle on Debian and Ubuntu
+        shell: bash
+        env:
+          DEBIAN_IMAGE: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+          UBUNTU_IMAGE: ubuntu@sha256:59ece4bf6b7ecc5850550e13c2703fd252715fa4b0108bddb402651f68274c4c
+        run: |
+          for family in debian ubuntu; do
+            image="$DEBIAN_IMAGE"
+            if [[ "$family" == ubuntu ]]; then image="$UBUNTU_IMAGE"; fi
+            echo "Testing $image"
+            {
+              printf 'Image: %s\n' "$image"
+              docker run --rm --platform linux/amd64 \
+                -v "$RUNNER_TEMP/lwg-native/source:/source:ro" \
+                -v "$RUNNER_TEMP/lwg-native/output:/packages:ro" "$image" \
+                bash /source/tests/debian_installed_smoke.sh
+            } 2>&1 | tee "$RUNNER_TEMP/lwg-native/output/$family-validation.txt"
+            grep -Fx 'APT installation, non-root assessment, reinstall, removal, purge and configuration preservation passed.' \
+              "$RUNNER_TEMP/lwg-native/output/$family-validation.txt"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: debian-package
+          path: ${{ runner.temp }}/lwg-native/output/
+          if-no-files-found: error

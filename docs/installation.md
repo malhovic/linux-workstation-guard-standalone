@@ -5,14 +5,54 @@ Beta.1 supports Debian and Ubuntu Linux with Python 3.11 or newer. Ubuntu
 distributions are outside the supported scope. LWG runs locally as a
 standalone application without an account or subscription.
 
-1. Download the wheel, source distribution, `SHA256SUMS` and
-   `build-provenance.json` from [GitHub Releases](https://github.com/malhovic/linux-workstation-guard-standalone/releases) into
-   one directory. Run `sha256sum -c SHA256SUMS` there and check that all
-   three listed files verify before installing.
-2. Create a virtual environment with `python3 -m venv .lwg-venv`.
-3. Run `.lwg-venv/bin/python -m pip install --no-index --no-deps ./linux_workstation_guard-0.1.0b1-py3-none-any.whl`.
-4. Verify `.lwg-venv/bin/lwg --version` reports `LWG 0.1.0b1`.
-   To remove the isolated installation, delete that virtual environment.
+## Native Debian package
+
+Download `linux-workstation-guard_0.1.0~beta1-1_all.deb`, the wheel and
+source distribution, `SHA256SUMS` and `build-provenance.json` from
+[GitHub Releases](https://github.com/malhovic/linux-workstation-guard-standalone/releases).
+Put all files listed in the checksum manifest in one directory and verify them.
+
+```bash
+sha256sum -c SHA256SUMS
+sudo apt install ./linux-workstation-guard_0.1.0~beta1-1_all.deb
+lwg --version
+lwg discover
+lwg health
+lwg pre-upgrade
+lwg pre-reboot
+```
+
+The native package installs `/usr/bin/lwg`, the Python modules in Debian's
+system package directory, and the example TOML at
+`/usr/share/doc/linux-workstation-guard/examples/lwg.example.toml`. Use
+`lwg --config PATH health` to apply a configuration explicitly. Package
+installation uses ordinary Debian Python maintenance helpers. It adds no
+APT hooks, services or reboot commands. Run assessments as a normal user.
+
+APT can reinstall or upgrade the package from a local Debian package file.
+Use `sudo apt remove linux-workstation-guard` to uninstall it, or
+`sudo apt purge linux-workstation-guard` to purge its package state.
+Administrator-created configuration files remain under operator control.
+
+The package is architecture-independent. The release workflow tests native
+installation and removal in Debian and Ubuntu amd64 containers. This
+covers packaging and CLI behavior in those environments. Physical
+validation applies to the tested Ubuntu 26.04 workstation.
+
+## Isolated Python wheel
+
+After verifying the release checksums, install the wheel in a user-owned
+virtual environment instead of the system Python environment.
+
+```bash
+python3 -m venv .lwg-venv
+.lwg-venv/bin/python -m pip install --no-index --no-deps ./linux_workstation_guard-0.1.0b1-py3-none-any.whl
+.lwg-venv/bin/lwg --version
+```
+
+To remove the isolated installation, delete that virtual environment.
+
+## Configuration and evidence
 
 Native programs are used when applicable. Package and transaction evidence uses
 `dpkg-query` or `apt-get`; service and graphics evidence may use `busctl` or

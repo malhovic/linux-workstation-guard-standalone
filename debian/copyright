@@ -1,0 +1,13 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Linux Workstation Guard
+Source: https://github.com/malhovic/linux-workstation-guard-standalone
+
+Files: *
+Copyright: 2026 Terry Hashley
+License: MPL-2.0
+Comment: Attribution covers original LWG material. See NOTICE and
+ docs/third-party.md for the scope and external interface references.
+
+License: MPL-2.0
+ The complete text of the Mozilla Public License version 2.0 is in
+ /usr/share/common-licenses/MPL-2.0 on Debian systems.

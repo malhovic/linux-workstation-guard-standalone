@@ -6,20 +6,24 @@ and free forever. It runs locally without an account or subscription.
 
 ## Install and run
 
-Use Python 3.11 or newer on Debian or Ubuntu. Download the wheel, source distribution,
-checksum manifest and build provenance from [GitHub Releases](https://github.com/malhovic/linux-workstation-guard-standalone/releases)
-into one directory. Verify the manifest before installing the wheel in a
-user-owned virtual environment. Run LWG as a normal user.
+On Debian or Ubuntu with Python 3.11 or newer, install the native Debian
+package with APT. Download the release assets from
+[GitHub Releases](https://github.com/malhovic/linux-workstation-guard-standalone/releases)
+into one directory and verify their checksums before installing.
 
 ```bash
 sha256sum -c SHA256SUMS
-python3 -m venv .lwg-venv
-.lwg-venv/bin/python -m pip install --no-index --no-deps ./linux_workstation_guard-0.1.0b1-py3-none-any.whl
-.lwg-venv/bin/lwg --version
-.lwg-venv/bin/lwg discover
-.lwg-venv/bin/lwg health
-.lwg-venv/bin/lwg --format json pre-upgrade
+sudo apt install ./linux-workstation-guard_0.1.0~beta1-1_all.deb
+lwg --version
+lwg discover
+lwg health
+lwg pre-upgrade
+lwg pre-reboot
 ```
+
+Run LWG as a normal user after installation. For removal, use
+`sudo apt remove linux-workstation-guard`. The isolated Python wheel is an
+alternative to APT installation.
 
 For artifact verification, configuration, and evidence handling, see the
 [installation and use guide](https://github.com/malhovic/linux-workstation-guard-standalone/blob/main/docs/installation.md).
