@@ -3,7 +3,7 @@ name: Standalone bug
 about: Report an ordinary issue using a minimal, redacted example
 ---
 
-**LWG version, distribution and Python version**
+**LWG version, Debian or Ubuntu release, and Python version**
 
 **Command and relevant configuration**
 
