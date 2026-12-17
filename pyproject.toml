@@ -15,5 +15,14 @@ license-files = ["LICENSE", "NOTICE"]
 [project.scripts]
 lwg = "lwg.cli:main"
 
+[project.urls]
+Homepage = "https://github.com/malhovic/linux-workstation-guard-standalone"
+Documentation = "https://github.com/malhovic/linux-workstation-guard-standalone/blob/main/docs/installation.md"
+Source = "https://github.com/malhovic/linux-workstation-guard-standalone"
+Issues = "https://github.com/malhovic/linux-workstation-guard-standalone/issues"
+Changelog = "https://github.com/malhovic/linux-workstation-guard-standalone/blob/main/CHANGELOG.md"
+Security = "https://github.com/malhovic/linux-workstation-guard-standalone/security"
+Releases = "https://github.com/malhovic/linux-workstation-guard-standalone/releases"
+
 [tool.setuptools.packages.find]
 where = ["src"]

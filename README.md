@@ -8,8 +8,10 @@ advisory tool.
 
 ## Install and run
 
-Use Python 3.11 or newer on Linux. Verify the release wheel, then install it
-in a user-owned virtual environment. Run LWG as a normal user.
+Use Python 3.11 or newer on Linux. Download the wheel, source distribution,
+checksum manifest and build provenance from [GitHub Releases](https://github.com/malhovic/linux-workstation-guard-standalone/releases)
+into one directory. Verify the manifest before installing the wheel in a
+user-owned virtual environment. Run LWG as a normal user.
 
 ```bash
 sha256sum -c SHA256SUMS
@@ -22,7 +24,7 @@ python3 -m venv .lwg-venv
 ```
 
 For artifact verification, configuration, and evidence handling, see the
-[installation and use guide](docs/installation.md).
+[installation and use guide](https://github.com/malhovic/linux-workstation-guard-standalone/blob/main/docs/installation.md).
 
 ## Supported environments
 
@@ -55,7 +57,7 @@ established by these checks.
 `--format json` emits assessment schema v1. Snapshots use schema v2.
 `--verbose` adds evidence to text reports. `--quiet` suppresses normal reports.
 Pass a TOML file explicitly with `--config PATH`. See the
-[example configuration](config/lwg.example.toml).
+[example configuration](https://github.com/malhovic/linux-workstation-guard-standalone/blob/main/config/lwg.example.toml).
 
 ### Power readiness
 
@@ -90,12 +92,12 @@ operator control.
 | 3 | Internal error or privileged invocation refused |
 | 130 | Interrupted |
 
-Report ordinary problems through the issue tracker after redacting diagnostics.
-Use the private route in [SECURITY.md](SECURITY.md) for suspected vulnerabilities.
+Report ordinary problems through the [issue tracker](https://github.com/malhovic/linux-workstation-guard-standalone/issues) after
+redacting diagnostics. For suspected vulnerabilities, see the [security policy](https://github.com/malhovic/linux-workstation-guard-standalone/blob/main/SECURITY.md).
 
 ## License and contributions
 
 Original Standalone material is licensed under the
-[Mozilla Public License, version 2.0](LICENSE). See [NOTICE](NOTICE) for
-attribution and [third-party software](docs/third-party.md) for external
-components. See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance.
+[Mozilla Public License, version 2.0](https://github.com/malhovic/linux-workstation-guard-standalone/blob/main/LICENSE). See [NOTICE](https://github.com/malhovic/linux-workstation-guard-standalone/blob/main/NOTICE) for
+attribution and [third-party software](https://github.com/malhovic/linux-workstation-guard-standalone/blob/main/docs/third-party.md) for external
+components. See [CONTRIBUTING.md](https://github.com/malhovic/linux-workstation-guard-standalone/blob/main/CONTRIBUTING.md) for contribution guidance.

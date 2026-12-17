@@ -1,8 +1,9 @@
 # Installation and use
 
-1. Obtain the wheel, SHA-256 manifest and build provenance from the approved
-   release. Verify the manifest against that release and run
-   `sha256sum -c SHA256SUMS` from the directory containing the named artifacts.
+1. Download the wheel, source distribution, `SHA256SUMS` and
+   `build-provenance.json` from [GitHub Releases](https://github.com/malhovic/linux-workstation-guard-standalone/releases) into
+   one directory. Run `sha256sum -c SHA256SUMS` there and check that all
+   three listed files verify before installing.
 2. Create a virtual environment with `python3 -m venv .lwg-venv`.
 3. Run `.lwg-venv/bin/python -m pip install --no-index --no-deps ./linux_workstation_guard-0.1.0b1-py3-none-any.whl`.
 4. Verify `.lwg-venv/bin/lwg --version` reports `LWG 0.1.0b1`.
