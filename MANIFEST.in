@@ -4,3 +4,6 @@ include config/lwg.example.toml
 include docs/installation.md docs/release-notes-beta1.md docs/third-party.md
 include examples/power-override.json examples/discovery-power.json
 include scripts/build-release.sh tests/installed_smoke.sh
+include debian/changelog debian/control debian/copyright debian/docs debian/examples
+include debian/linux-workstation-guard.manpages debian/lwg.1 debian/rules debian/source/format
+include scripts/ci-debian-build.sh tests/debian_installed_smoke.sh

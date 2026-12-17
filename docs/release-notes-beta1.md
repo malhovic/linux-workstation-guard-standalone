@@ -14,8 +14,17 @@ validation is deferred and does not block this beta. Unsupported boot layouts,
 bootability guarantees, application workload validation and privileged
 maintenance automation are outside this beta's validated scope.
 
-Download the wheel, source distribution, checksum manifest and build
-provenance attached to this release. Run `sha256sum -c SHA256SUMS` in the
-download directory, then install the verified wheel in a user-owned virtual
-environment. Review the result status and policy recommendation separately
-before performing maintenance.
+The primary installation method is the native package
+`linux-workstation-guard_0.1.0~beta1-1_all.deb`. Download the release assets
+and run `sha256sum -c SHA256SUMS`, then install the verified package:
+
+```bash
+sudo apt install ./linux-workstation-guard_0.1.0~beta1-1_all.deb
+lwg --version
+lwg discover
+```
+
+Use the isolated wheel as an alternative. Both methods require Python 3.11
+or newer. The native package is architecture-independent and validated in
+Debian and Ubuntu amd64 containers. Review the assessment status and policy
+recommendation separately before performing maintenance.

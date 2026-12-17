@@ -1,0 +1,8 @@
+#!/usr/bin/make -f
+# SPDX-License-Identifier: MPL-2.0
+
+export PYBUILD_NAME = linux-workstation-guard
+export PYBUILD_SYSTEM = pyproject
+
+%:
+	dh $@ --buildsystem=pybuild

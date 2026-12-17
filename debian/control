@@ -1,0 +1,24 @@
+Source: linux-workstation-guard
+Section: admin
+Priority: optional
+Maintainer: Terry Hashley <malhovic@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13),
+               dh-sequence-python3,
+               pybuild-plugin-pyproject,
+               python3-all (>= 3.11),
+               python3-setuptools (>= 77.0.3)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/malhovic/linux-workstation-guard-standalone
+Vcs-Git: https://github.com/malhovic/linux-workstation-guard-standalone.git
+Vcs-Browser: https://github.com/malhovic/linux-workstation-guard-standalone
+
+Package: linux-workstation-guard
+Architecture: all
+Depends: ${misc:Depends}, ${python3:Depends}, python3 (>= 3.11)
+Suggests: apt, dpkg, grub-common, kmod, systemd
+Description: advisory workstation health and maintenance assessments
+ Linux Workstation Guard inspects visible system health, power, graphics,
+ kernel and boot evidence before operator-controlled maintenance. It runs
+ locally as a normal user and reports readiness recommendations on Debian
+ and Ubuntu. Native tools supply additional observations when available.

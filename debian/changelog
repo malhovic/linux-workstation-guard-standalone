@@ -1,0 +1,5 @@
+linux-workstation-guard (0.1.0~beta1-1) unstable; urgency=medium
+
+  * Package the standalone Beta.1 advisory CLI for Debian and Ubuntu.
+
+ -- Terry Hashley <malhovic@users.noreply.github.com>  Thu, 17 Dec 2026 20:22:00 +0000
