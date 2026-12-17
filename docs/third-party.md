@@ -14,8 +14,9 @@ third-party build and CI tools.
 
 The GNU GRUB generated header defines the functional command and variable
 patterns recognized by the read-only LWG parser. The published source excludes
-the saved-selection fixture that reproduces part of that header and the private
-lifecycle test module that imports it. No GNU GRUB script or generated header is
+the saved-selection fixture that reproduces part of that header and the test
+cases that depend on it. The other bootloader and lifecycle tests remain in the
+standalone suite. No GNU GRUB script or generated header is
 distributed as a fixture. The referenced upstream helper credits the Free
 Software Foundation, Inc. and is distributed under GPL-3.0-or-later.
 [GNU GRUB upstream helper in Debian Sources](https://sources.debian.org/src/grub2/2.16-1/util/grub.d/00_header.in)
