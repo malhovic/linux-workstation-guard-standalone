@@ -16,7 +16,7 @@ Vcs-Browser: https://github.com/malhovic/linux-workstation-guard-standalone
 Package: linux-workstation-guard
 Architecture: all
 Depends: ${misc:Depends}, ${python3:Depends}, python3 (>= 3.11)
-Suggests: apt, dpkg, grub-common, kmod, systemd
+Suggests: apt, grub-common, kmod, systemd
 Description: advisory workstation health and maintenance assessments
  Linux Workstation Guard inspects visible system health, power, graphics,
  kernel and boot evidence before operator-controlled maintenance. It runs
