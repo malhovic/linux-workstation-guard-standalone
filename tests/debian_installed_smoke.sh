@@ -43,9 +43,17 @@ snapshot() {
 }
 snapshot > "$work/before"
 
+# Minimal container images can exclude documentation via dpkg path filters.
+# Include this package's examples for the lifecycle test without editing dpkg configuration.
+apt_install() {
+    apt-get -o "Dpkg::Options::=--path-include=/usr/share/doc/$name" \
+        -o "Dpkg::Options::=--path-include=/usr/share/doc/$name/*" \
+        install -y --no-install-recommends "$@"
+}
+
 apt-get update
 apt-get -s install --no-install-recommends "$package"
-apt-get install -y --no-install-recommends "$package"
+apt_install "$package"
 test "$(dpkg-query -W -f='${Version}' "$name")" = '0.1.0~beta1-1'
 python3 --version
 run() {
@@ -87,7 +95,7 @@ assert "ignore_power_check" in override["administrative_overrides"]
 assert not load("config")["has_evaluated_checks"]
 PY
 
-apt-get install -y --no-install-recommends --reinstall "$package"
+apt_install --reinstall "$package"
 test "$(run --version)" = 'LWG 0.1.0b1'
 test "$(sha256sum "$admin")" = "$original"
 apt-get remove -y "$name"
@@ -97,7 +105,7 @@ test "$(sha256sum "$admin")" = "$original"
 
 # Some builds leave no registered conffiles. Reinstall so purge is exercised
 # from a consistently installed state across dpkg releases.
-apt-get install -y --no-install-recommends "$package"
+apt_install "$package"
 apt-get purge -y "$name"
 test ! -e /usr/bin/lwg
 test ! -d /usr/lib/python3/dist-packages/lwg
