@@ -44,6 +44,7 @@ jobs:
             -v "$RUNNER_TEMP/lwg-native/output:/output" "$DEBIAN_IMAGE" \
             bash /source/scripts/ci-debian-build.sh
       - name: Validate APT lifecycle on Debian and Ubuntu
+        shell: bash
         env:
           DEBIAN_IMAGE: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
           UBUNTU_IMAGE: ubuntu@sha256:59ece4bf6b7ecc5850550e13c2703fd252715fa4b0108bddb402651f68274c4c
@@ -58,7 +59,9 @@ jobs:
                 -v "$RUNNER_TEMP/lwg-native/source:/source:ro" \
                 -v "$RUNNER_TEMP/lwg-native/output:/packages:ro" "$image" \
                 bash /source/tests/debian_installed_smoke.sh
-            } | tee "$RUNNER_TEMP/lwg-native/output/$family-validation.txt"
+            } 2>&1 | tee "$RUNNER_TEMP/lwg-native/output/$family-validation.txt"
+            grep -Fx 'APT installation, non-root assessment, reinstall, removal, purge and configuration preservation passed.' \
+              "$RUNNER_TEMP/lwg-native/output/$family-validation.txt"
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MPL-2.0
 # Install and remove the native package only in a disposable test container.
-set -euo pipefail
+set -eEuo pipefail
+trap 'printf "Debian smoke test failed at line %s: %s\n" "$LINENO" "$BASH_COMMAND" >&2' ERR
 test -f /.dockerenv
 test "$(id -u)" -eq 0
 export DEBIAN_FRONTEND=noninteractive
@@ -51,7 +52,9 @@ run() {
     runuser -u nobody -- env -i HOME="$work/user" PATH=/usr/bin:/bin \
         LC_ALL=C.UTF-8 /usr/bin/lwg "$@"
 }
-test "$(run --version)" = 'LWG 0.1.0b1'
+version="$(run --version)"
+printf 'Installed CLI: %s\n' "$version"
+test "$version" = 'LWG 0.1.0b1'
 test -f "$example" || test -f "$example.gz"
 python3 - <<'PY'
 from pathlib import Path
