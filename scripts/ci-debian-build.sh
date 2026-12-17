@@ -36,7 +36,8 @@ chown -R nobody:nogroup "$rebuild"
 (cd "$rebuild" && runuser -u nobody -- dpkg-buildpackage -b -us -uc)
 cmp "$package" "$work/repeat/linux-workstation-guard_0.1.0~beta1-1_all.deb"
 
-cp -- "$package" /output/
+# GitHub normalizes tildes in asset filenames. Keep the package metadata unchanged.
+cp -- "$package" /output/linux-workstation-guard_0.1.0.beta1-1_all.deb
 cp -- "$work/"*.buildinfo /output/
 dpkg-deb -I "$package" > /output/package-control.txt
 dpkg-deb -c "$package" > /output/package-files.txt

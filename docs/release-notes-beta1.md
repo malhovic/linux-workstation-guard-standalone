@@ -15,11 +15,11 @@ bootability guarantees, application workload validation and privileged
 maintenance automation are outside this beta's validated scope.
 
 The primary installation method is the native package
-`linux-workstation-guard_0.1.0~beta1-1_all.deb`. Download the release assets
+`linux-workstation-guard_0.1.0.beta1-1_all.deb`. Download the release assets
 and run `sha256sum -c SHA256SUMS`, then install the verified package:
 
 ```bash
-sudo apt install ./linux-workstation-guard_0.1.0~beta1-1_all.deb
+sudo apt install ./linux-workstation-guard_0.1.0.beta1-1_all.deb
 lwg --version
 lwg discover
 ```
